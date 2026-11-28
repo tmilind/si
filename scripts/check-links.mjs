@@ -5,6 +5,8 @@ import { join, relative } from 'node:path';
 const DIST = new URL('../dist/', import.meta.url).pathname;
 const BASE = new URL('https://sourceintellect.com/');
 const BANNED_HOSTS = ['x.com', 'twitter.com', 'linkedin.com'];
+// Our own accounts, linked from the footer and About page; any other social link is still banned.
+const OWN_ACCOUNTS = new Set(['https://x.com/SourceIntelAI', 'https://www.linkedin.com/company/sourceintellect/']);
 const BANNED_PATHS = ['/rss', '/rss.xml', '/feed', '/feed.xml'];
 const BANNED_TEXT = new Set(['subscribe', 'rss']);
 
@@ -41,7 +43,7 @@ for (const file of files) {
     let url;
     try { url = new URL(href, new URL(page, BASE)); } catch { fail(`unparseable href ${href}`); continue; }
     const host = url.hostname.toLowerCase().replace(/\.$/, '');
-    if (BANNED_HOSTS.some((h) => host === h || host.endsWith('.' + h))) fail(`banned host in ${href}`);
+    if (!OWN_ACCOUNTS.has(href) && BANNED_HOSTS.some((h) => host === h || host.endsWith('.' + h))) fail(`banned host in ${href}`);
     const path = url.pathname.replace(/\/+$/, '');
     if (BANNED_PATHS.some((b) => path.endsWith(b))) fail(`banned path in ${href}`);
     if (host === BASE.hostname) {

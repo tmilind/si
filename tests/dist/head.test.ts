@@ -12,9 +12,14 @@ describe('index head and chrome', () => {
     expect(html).toMatch(/<meta name="description" content="SourceIntellect is a company focused on where AI is going\."/);
   });
   it('has no banned links', () => {
-    for (const banned of ['twitter.com', 'x.com', 'linkedin.com', 'rss.xml', '/rss', 'subscribe']) {
+    for (const banned of ['twitter.com', 'rss.xml', '/rss', 'subscribe']) {
       expect(html.toLowerCase()).not.toContain(banned);
     }
+  });
+  it('footer links to the X and LinkedIn accounts', () => {
+    expect(html).toMatch(/<a href="https:\/\/x\.com\/SourceIntelAI" rel="me"[^>]*>X<\/a>/);
+    expect(html).toMatch(/<a href="https:\/\/www\.linkedin\.com\/company\/sourceintellect\/" rel="me"[^>]*>LinkedIn<\/a>/);
+    expect(html).toContain('<meta name="twitter:site" content="@SourceIntelAI"');
   });
   it('renders the wordmark', () => {
     expect(html).toContain('source<b>intellect</b>');

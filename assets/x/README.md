@@ -14,7 +14,7 @@ Regenerate the images with `node scripts/social-assets.mjs`. The header uses the
 | Field | Value | Limit |
 |---|---|---|
 | Name | SourceIntellect | 50 |
-| Handle | `@sourceintellect` (exactly 15 characters, the maximum). Fallbacks: `@sourceintel`, `@sourceintel_ai` | 15 |
+| Handle | `@SourceIntelAI` | 15 |
 | Bio | Notes on where AI is going: retrieval, evals, agents and the research behind them. Plain explanations, sources checked. | 160 (this is 119) |
 | Website | https://sourceintellect.com | |
 | Location | Leave blank | |
@@ -58,7 +58,6 @@ X shortens every link to 23 characters, so each post fits in 280 (longest is abo
 - A note from the site can go up as a reply or quote of the source's own post on X, if it has one.
 - Each post shows the site's OG image (`public/og.png`) as its link card.
 
-## After the account exists
+## On the site
 
-- Add `<meta name="twitter:site" content="@<handle>">` to `src/layouts/Base.astro`, next to the `twitter:card` tag.
-- Add the X link to the site footer and the About page.
+The footer and About page link to https://x.com/SourceIntelAI, and every page sets `twitter:site` to `@SourceIntelAI`.
