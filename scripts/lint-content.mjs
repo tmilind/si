@@ -176,7 +176,7 @@ export function titleCaseWords(title, body) {
 function checkPost(e) {
   const out = [];
   const words = countWords(e.body);
-  if (words < 600 || words > 1400) out.push(fail('P1', `${words} words, want 600–1400`));
+  if (words < 600 || words > 1600) out.push(fail('P1', `${words} words, want 600–1600`));
 
   const summary = e.fm.summary ?? '';
   const sn = splitSentences(summary).length;

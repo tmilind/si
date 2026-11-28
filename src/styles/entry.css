@@ -62,6 +62,9 @@
 }
 .entry-article pre code { padding: 0; background: none; font-size: inherit; border-radius: 0; }
 
+/* Figures fit the text column; the italic caption paragraph follows. */
+.entry-article img { display: block; max-width: 100%; height: auto; margin: 1.6em 0 0.4em; }
+
 /* Tables scroll inside their own box on narrow screens instead of the page. */
 .entry-article table {
   display: block;

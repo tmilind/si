@@ -29,6 +29,7 @@ summary: One-sentence summary.
 draft: false
 ```
 
+- Each post gets a share image for LinkedIn and X (`public/og/posts/<slug>.png`: logo, title, dot field). `npm run og` makes them; `deploy` and `verify` run it, so commit the new image with the post. Notes use the site card `public/og.png`.
 - Note images must live in `public/` and be referenced with absolute paths (`/images/…`).
 - Slugs (the filename minus the date prefix) must be unique across all notes and across all posts.
 
@@ -45,6 +46,11 @@ Posts are written and reviewed in `~/git/blogs` (`posts/<slug>/post.md`). That r
 5. Preview with `SI_INCLUDE_DRAFTS=1 npm run dev`, then run `npm run verify`.
 6. Set `draft: false`, run `npm run deploy`, and commit and push.
 7. In `~/git/blogs`, record the live URL: `python3 scripts/set_meta.py <slug> published_url=<url> status=published && python3 scripts/board.py`.
+8. Announce it on X and on the SourceIntellect LinkedIn page, with the post URL in each:
+   - **X** (280 characters; links count as 23): one or two plain sentences with the claim, then the link. See [assets/x/README.md](assets/x/README.md).
+   - **LinkedIn**: a short paragraph, 3–5 sentences, saying the problem, what the post found and who it is for, then the link. Same voice as the site: no hype, hashtags or emoji.
+
+   Claude drafts both and can post through Claude in Chrome from the logged-in accounts, but only after the author approves the exact text of each.
 
 ### Content standard
 

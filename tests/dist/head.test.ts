@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
+import sharp from 'sharp';
 import { listEntryDirs, readDist } from './helpers';
 
 const html = readFileSync('dist/index.html', 'utf8');
@@ -26,6 +27,14 @@ describe('social meta', () => {
     expect(html).toMatch(/<meta property="og:type"/);
     expect(html).toContain('<meta name="twitter:card" content="summary_large_image"');
   });
+  for (const slug of listEntryDirs('posts')) {
+    it(`post ${slug} has its own 1200x630 share image`, async () => {
+      const page = readDist(`posts/${slug}/index.html`);
+      expect(page).toContain(`<meta property="og:image" content="https://sourceintellect.com/og/posts/${slug}.png"`);
+      const m = await sharp(`dist/og/posts/${slug}.png`).metadata();
+      expect([m.width, m.height]).toEqual([1200, 630]);
+    });
+  }
   const [noteSlug] = listEntryDirs('notes');
   const [postSlug] = listEntryDirs('posts');
   const pages: [string, string | undefined][] = [

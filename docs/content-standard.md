@@ -5,7 +5,7 @@ Enforced mechanically by `scripts/lint-content.mjs` (`npm run lint:content`, als
 ## The standard
 
 - **Note**: reacts to something external. 2–5 sentences, a `source` link, the first sentence reads as a headline.
-- **Post**: our own analysis. 600–1400 words, a 1–2 sentence `summary`, at least one concrete example (code, table, worked case).
+- **Post**: our own analysis. 600–1600 words, a 1–2 sentence `summary`, at least one concrete example (code, table, worked case).
 
 ## Voice
 
@@ -19,7 +19,7 @@ Plain engineering voice. British spelling. Sentence-case titles. No filler, hype
 | N2 | 2–5 sentences |
 | N3 | At most 600 characters of plain text |
 | N4 | First sentence at most 90 characters |
-| P1 | Post body 600–1400 words (code blocks excluded) |
+| P1 | Post body 600–1600 words (code blocks excluded) |
 | P2 | Summary 1–2 sentences, 40–320 characters, ends with a full stop, no colon |
 | P3 | Title 20–90 characters, sentence case (acronyms and body proper nouns allowed; `# lint: allow-title-case` overrides) |
 | P4 | A code block, a table, or 2+ distinct external links |
