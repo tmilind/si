@@ -34,6 +34,18 @@ draft: false
 
 Drafts (`draft: true`) are excluded from the deploy build by default. `SI_INCLUDE_DRAFTS=1 npm run dev` is the only way to preview them. To publish, set `draft: false` (or remove the field).
 
+### Publishing a post from `~/git/blogs`
+
+Posts are written and reviewed in `~/git/blogs` (`posts/<slug>/post.md`). That review does not replace this repo's lint, so run both. To bring a finished post here:
+
+1. Copy `~/git/blogs/posts/<slug>/post.md` to `src/content/posts/YYYY-MM-DD-<slug>.md`.
+2. Replace the frontmatter with this site's fields: `title`, `date` (publish date), `summary` (1–2 sentences; the blogs `subtitle` is a good start) and `draft: true`. Drop the blogs-only fields (`status`, `subtitle`, `tags`, `research`, …).
+3. Copy images from `posts/<slug>/assets/` to `public/images/<slug>/` and rewrite their paths to `/images/<slug>/<file>.png`.
+4. Run `npm run lint:content` and fix any failures. It requires 600+ words and a `summary`.
+5. Preview with `SI_INCLUDE_DRAFTS=1 npm run dev`, then run `npm run verify`.
+6. Set `draft: false`, run `npm run deploy`, and commit and push.
+7. In `~/git/blogs`, record the live URL: `python3 scripts/set_meta.py <slug> published_url=<url> status=published && python3 scripts/board.py`.
+
 ### Content standard
 
 The full standard and human checklist are in [docs/content-standard.md](docs/content-standard.md); `npm run lint:content` enforces the checkable parts and runs inside `npm run verify` and `npm run deploy`.
