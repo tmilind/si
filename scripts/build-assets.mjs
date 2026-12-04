@@ -61,7 +61,7 @@ async function ogImage() {
   try {
     browser = await chromium.launch({ channel: 'chrome' });
   } catch (err) {
-    throw new Error(`Could not launch system Chrome for the OG image: ${err.message}`);
+    throw new Error(`Could not launch system Chrome for the OG image: ${err.message}`, { cause: err });
   }
   try {
     const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });

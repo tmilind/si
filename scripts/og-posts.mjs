@@ -66,7 +66,7 @@ let browser;
 try {
   browser = await chromium.launch({ channel: 'chrome' });
 } catch (err) {
-  throw new Error(`Could not launch system Chrome for post share images: ${err.message}`);
+  throw new Error(`Could not launch system Chrome for post share images: ${err.message}`, { cause: err });
 }
 try {
   const page = await browser.newPage({ viewport: { width: W, height: H } });

@@ -41,7 +41,7 @@
 .contact-form input[type='text']:focus-visible,
 .contact-form input[type='email']:focus-visible,
 .contact-form textarea:focus-visible { border-color: var(--teal); outline-offset: 1px; }
-.contact-form textarea { min-height: 160px; resize: vertical; line-height: 1.5; }
+.contact-form textarea { min-height: 160px; max-block-size: 24lh; field-sizing: content; resize: vertical; line-height: 1.5; }
 .contact-form button {
   justify-self: start;
   font-family: var(--font-sans);

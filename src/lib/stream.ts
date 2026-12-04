@@ -29,7 +29,7 @@ export function filterEntries(entries: RawEntry[], opts: { includeDrafts: boolea
 }
 
 export function sortEntries(entries: Entry[]): Entry[] {
-  return [...entries].sort((a, b) => {
+  return entries.toSorted((a, b) => {
     if (a.date.getTime() !== b.date.getTime()) return b.date.getTime() - a.date.getTime();
     if (a.kind !== b.kind) return a.kind === 'post' ? -1 : 1;
     return a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0;
